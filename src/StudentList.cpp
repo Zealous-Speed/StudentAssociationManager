@@ -19,20 +19,10 @@ int StudentList::add_student(Student &s){
 }
 
 int StudentList::delete_student(int num){
-    Node *p = _head.get_next(), *q;
-    if (p == nullptr)
+    Node *p = &_head, *q;
+    if (p->get_next() == nullptr)
         return 0;
     else {
-        if (p->get_stu().get_id() == num) {
-            if (p->get_ref())
-                return -2;
-            else {
-                delete p;
-                _head.set_next(nullptr);
-                _len --;
-                return 1;
-            }
-        }
         while (p->get_next() && p->get_next()->get_stu().get_id() != num)
             p = p->get_next();
         if (p->get_next() == nullptr)
