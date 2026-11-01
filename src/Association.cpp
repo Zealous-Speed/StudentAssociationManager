@@ -4,6 +4,9 @@
 #define DELTA 10
 
 int Association::add_student(Node * s){
+    for (int i = 0; i < _len; i ++)
+        if (_list[i] == s)
+            return 0;
     if (_len >= _size) {
         Node ** p = new Node *[_size + DELTA];
         if (p == nullptr)

@@ -19,12 +19,25 @@ int main(){
         Association vol;
         vol.set_name("zhiyuanzhe");
 
-        vol.add_student(s.get_student(1));
-        vol.add_student(s.get_student(2));
+        int i = vol.add_student(s.get_student(1));
+        if (i == 0)
+            cout << "学生已在社团中，无法添加！\n";
+        else 
+            cout << "学生" << 1 << "添加成功\n";
+        i = vol.add_student(s.get_student(2));
+        if (i == 0)
+            cout << "学生" << 2 << "已在社团中，无法添加！\n";
+        else 
+            cout << "学生" << 2 << "添加成功\n";
+        i = vol.add_student(s.get_student(2));
+        if (i == 0)
+            cout << "学生" << 2 << "已在社团中，无法添加！\n";
+        else 
+            cout << "学生" << 2 << "添加成功\n";
         vol.show();
         s.show();
 
-        int i = s.delete_student(1);
+        i = s.delete_student(1);
         if (i == 0)
             std::cout << "列表为空！\n";
         if (i == 1)
