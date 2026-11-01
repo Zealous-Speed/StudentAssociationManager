@@ -4,20 +4,8 @@
 
 class Association {
     public :
-        Association(): Association("", nullptr, 0) {}
-        Association(const char * name, Student * p, int len)
-            : _len(len), _name(name), _size(len) {
-                if (p == nullptr) 
-                    _list = new Student*[1] {nullptr};
-                else {
-                    Student ** q = new Student*[_len];
-                    if (q != nullptr){
-                        for (int i = 0; i < _len; i ++)
-                            q[i] = &p[i];
-                        _list = q;
-                    }
-                }
-            }
+        Association(): Association("") {}
+        Association(const char * name): _name(name), _len(0), _size(0), _list(nullptr) {}
         Association(const Association &) = delete;
         Association(Association &&) = delete;
         Association & operator = (const Association &) = delete;
@@ -31,14 +19,14 @@ class Association {
         void set_name(const char * s) { _name.set_string(s); }
 
         bool empty() { return !_len; };
-        int add_student(Student & s);
+        int add_student(Node *p);
         int delete_student(int id);
         void show();
 
     private :
         int _len, _size;
         Mystring _name;
-        Student ** _list;
+        Node ** _list;
 };
 
 #endif

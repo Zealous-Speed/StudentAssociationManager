@@ -9,23 +9,22 @@ int main(){
     Student b(2, "hrx", "dsj", 100);
     Student c(3, "jml", "jt", 100);
     Student d(4, "zyc", "rj", 100);
-    Student e;
     StudentList s;
-    s.new_student(a);
-    s.new_student(b);
-    s.new_student(c);
-    s.new_student(d);
+    s.add_student(a);
+    s.add_student(b);
+    s.add_student(c);
+    s.add_student(d);
     s.show();
     {
         Association vol;
         vol.set_name("zhiyuanzhe");
 
-        vol.add_student(a);
-        vol.add_student(b);
+        vol.add_student(s.get_student(1));
+        vol.add_student(s.get_student(2));
         vol.show();
         s.show();
 
-        int i = s.delete_student(1, e);
+        int i = s.delete_student(1);
         if (i == 0)
             std::cout << "列表为空！\n";
         if (i == 1)
@@ -35,7 +34,7 @@ int main(){
         if (i == -2)
             std::cout << "学生" << 1 << "被引用，无法删除！\n";
 
-        i = s.delete_student(3, e);
+        i = s.delete_student(3);
         if (i == 0)
             std::cout << "列表为空！\n";
         if (i == 1)

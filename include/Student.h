@@ -4,9 +4,9 @@
 
 class Student {
     public:
-        Student(): _id(0), _score(0), _name(nullptr), _prof(nullptr), _ref(0) {}
+        Student(): _id(0), _score(0), _name(nullptr), _prof(nullptr) {}
         Student(int id, const Mystring & name, const Mystring & prof, double score)
-            : _id(id), _name(name), _prof(prof), _score(score), _ref(0) {}
+            : _id(id), _name(name), _prof(prof), _score(score) {}
         Student(const Student & s) = default;
         Student(Student && s) noexcept = default;
         Student & operator = (const Student & s) = default;
@@ -17,7 +17,6 @@ class Student {
         double get_score() const { return _score; };
         const Mystring & get_name() const { return _name; };
         const Mystring & get_prof() const { return _prof; };
-        int get_ref() const { return _ref; }
 
         void set_id(int id) { _id = id; }
         Mystring& set_name(const Mystring& name) {
@@ -29,14 +28,34 @@ class Student {
             return _prof;
         }
         void set_score(double score) { _score = score; }
-        int increase_ref() { return ++ _ref; }
-        int decrease_ref() { return -- _ref; }
 
     private :
         int _id;
-        int _ref;
         double _score;
         Mystring _name, _prof;
+};
+
+class Node {
+    public : 
+        Node(): _s(), _ref(0), _next(nullptr) {}
+        Node(const Student& s): _s(const_cast<Student &>(s)), _ref(0), _next(nullptr) {}
+        Node(const Node& s) = delete;
+        Node(Node && s) = delete;
+        Node& operator = (const Node &) = delete;
+        Node& operator = (Node &&) = delete;
+
+        int get_ref() { return _ref; }
+        Student& get_stu() { return _s; }
+        Node * get_next() { return _next; }
+
+        int increase_ref() { return ++_ref; }
+        int decrease_ref() { return --_ref; }
+        void set_next(Node * p) { _next = p; }
+
+    private :
+        int _ref;
+        Student _s;
+        Node * _next;
 };
 
 #endif
