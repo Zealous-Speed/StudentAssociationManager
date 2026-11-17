@@ -16,27 +16,30 @@ Mystring::Mystring(const Mystring & s): _len(s._len) {
     _start = new char[_len + 1];
     strcpy(_start, s._start);
 }
+
 Mystring::Mystring(Mystring && s)
     : _len(s._len), _start(s._start) {
         s._len = 0;
-        s._start = nullptr;
+        s._start = new char[1] {'\0'};
     }
 
 Mystring & Mystring::operator = (const Mystring & x) {
     if (this != &x){
+        char * p = new char[x._len + 1];
         delete[] _start;
         _len = x._len;
-        _start = new char[_len + 1];
+        _start = p;
         strcpy(_start, x._start);
     }
     return *this;
 }
-Mystring & Mystring::operator=(Mystring && s){
+
+Mystring & Mystring::operator = (Mystring && s){
     if (this != &s){
         delete[] _start;
         _len = s._len;
         _start = s._start;
-        s._start = nullptr;
+        s._start = new char[1] {'\0'};
         s._len = 0;
     }
     return *this;

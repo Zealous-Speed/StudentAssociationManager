@@ -4,7 +4,7 @@
 
 class Mystring{
     public:
-        Mystring() : _len(0), _start(nullptr) {}
+        Mystring() : Mystring(nullptr) {}
         Mystring(const char * p);
         Mystring(const Mystring & s);
         Mystring(Mystring && s);
