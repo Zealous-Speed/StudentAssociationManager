@@ -8,10 +8,12 @@ class Mystring{
         Mystring(const char * p);
         Mystring(const Mystring & s);
         Mystring(Mystring && s);
+        ~Mystring() { delete[] _start; }
+
         Mystring & operator = (const Mystring & x);
         Mystring & operator = (Mystring && x);
         bool operator == (const Mystring & x) const;
-        ~Mystring() { delete[] _start; }
+        operator const char * () const { return _start; }
 
         const char * get_string() const { return _start; }
         Mystring & set_string(const char * p = nullptr);

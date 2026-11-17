@@ -3,6 +3,17 @@
 #include<iomanip>
 #define DELTA 10
 
+Student & Association::operator [] (const int i) {
+    if (i < 0 || i >= _len)
+        exit(1);
+    return _list[i]->get_stu();
+}
+const Student & Association::operator [] (const int i) const {
+    if (i < 0 || i >= _len)
+        exit(1);
+    return _list[i]->get_stu();
+}
+
 int Association::add_student(Node * s){
     for (int i = 0; i < _len; i ++)
         if (_list[i] == s)
@@ -49,4 +60,18 @@ void Association::show() {
         << std::setw(10) << _list[i]->get_stu().get_prof().get_string() 
         << std::setw(10) << _list[i]->get_stu().get_score()
         << std::setw(10) << _list[i]->get_ref() << "\n";
+}
+
+void Association::Sort(const cmp & c) {
+    for (int i = 0; i < _len; i ++)
+        for (int j = i + 1; j < _len; j ++)
+            if (c((*this)[j], (*this)[i]))
+                std::swap(_list[i], _list[j]);
+}
+
+void Association::Sort(CMP c) {
+    for (int i = 0; i < _len; i ++)
+        for (int j = i + 1; j < _len; j ++)
+            if (c((*this)[j], (*this)[i]))
+                std::swap(_list[i], _list[j]);
 }

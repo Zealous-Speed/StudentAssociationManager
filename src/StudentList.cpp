@@ -4,6 +4,18 @@
 #define DELTA 10
 using namespace std;
 
+Node * StudentList::operator [] (const int i) {
+    if (i < 0 || i >= _len)
+        exit(1);
+    return get_student(i+1);
+}
+
+const Node * StudentList::operator [] (const int i) const {
+    if (i < 0 || i >= _len)
+        exit(1);
+    return get_student(i+1);
+}
+
 int StudentList::add_student(Student &s){
     Node* n = new Node(s);
     Node* p = _head.get_next();
@@ -39,9 +51,23 @@ int StudentList::delete_student(int num){
     }
 }
 
-Node* StudentList::get_student(int i) {
-    Node *p = _head.get_next();
-    int count = 1;
+Node* StudentList::get_student(int i){
+    Node *p = &_head;
+    int count = 0;
+    while (p) {
+        if (count == i)
+            break;
+        else {
+            p = p->get_next();
+            count ++;
+        }
+    }
+    return p;
+}
+
+const Node* StudentList::get_student(int i) const {
+    Node *p = const_cast<Node *>(&_head);
+    int count = 0;
     while (p) {
         if (count == i)
             break;

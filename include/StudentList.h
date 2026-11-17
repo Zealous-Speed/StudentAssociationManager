@@ -13,8 +13,6 @@ class StudentList{
                 s._len = 0;
                 s._head.set_next(nullptr);
         }
-        StudentList & operator = (const StudentList & s) = delete;
-        StudentList & operator = (StudentList && s) noexcept = delete;
         ~StudentList() { 
             Node *p = _head.get_next();
             while (p) {
@@ -22,13 +20,19 @@ class StudentList{
                 delete p;
                 p = _head.get_next();
             }
-        }                          
+        }
+        
+        StudentList & operator = (const StudentList & s) = delete;
+        StudentList & operator = (StudentList && s) noexcept = delete;
+        Node * operator [] (const int i);
+        const Node * operator [] (const int i) const;
 
         int add_student(Student &s);
         int delete_student(int num);
 
         void show();         
         Node* get_student(int i);
+        const Node* get_student(int i) const;
         int get_len() { return _len; }
 
     private :

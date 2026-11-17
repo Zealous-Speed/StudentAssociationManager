@@ -9,9 +9,10 @@ class Student {
             : _id(id), _name(name), _prof(prof), _score(score) {}
         Student(const Student & s) = default;
         Student(Student && s) noexcept = default;
+        ~Student() {}
+        
         Student & operator = (const Student & s) = default;
         Student & operator = (Student && s) noexcept = default;
-        ~Student() {}
 
         int get_id() const { return _id; };
         double get_score() const { return _score; };
@@ -41,10 +42,11 @@ class Node {
         Node(const Student& s): _s(const_cast<Student &>(s)), _ref(0), _next(nullptr) {}
         Node(const Node& s) = delete;
         Node(Node && s) = delete;
+
         Node& operator = (const Node &) = delete;
         Node& operator = (Node &&) = delete;
 
-        int get_ref() { return _ref; }
+        int get_ref() const { return _ref; }
         Student& get_stu() { return _s; }
         Node * get_next() { return _next; }
 
@@ -57,5 +59,13 @@ class Node {
         Student _s;
         Node * _next;
 };
+
+struct cmp {
+    bool operator() (const Student & a, const Student & b) const {
+        return a.get_id() < b.get_id();
+    }
+};
+
+typedef bool (*CMP) (const Student & a, const Student & b);
 
 #endif
