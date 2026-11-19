@@ -28,8 +28,8 @@ int main() {
         vol.Sort(cmp());
         vol.show();
 
-        auto more = [](const Student &a, const Student &b) {
-            return a.get_score() > b.get_score();
+        auto more = [](const Student &x, const Student &y) {
+            return x.get_score() > y.get_score();
         };
         vol.Sort(more);
         vol.show();

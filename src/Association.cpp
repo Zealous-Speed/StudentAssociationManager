@@ -52,7 +52,7 @@ int Association::delete_student(int id) {
 }
 
 void Association::show() {
-    std::cout << _name.get_string() << "成员：\n";
+    std::cout << _name.get_string() << "成员\n";
     std::cout << std::setw(10) << "学号" << std::setw(10) << "姓名"
             << std::setw(10) << "专业" << std::setw(10) << "分数" << '\n';
     for (int i = 0; i < _len; i++)
