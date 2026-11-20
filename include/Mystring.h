@@ -1,5 +1,6 @@
 #ifndef _MYSTRING
 #define _MYSTRING
+#include <fstream>
 
 class Mystring {
 public:
@@ -10,19 +11,27 @@ public:
 
     Mystring(const Mystring &s);
 
-    Mystring(Mystring &&s);
+    Mystring(Mystring &&s) noexcept;
 
     ~Mystring() { delete[] _start; }
 
     Mystring &operator =(const Mystring &x);
 
-    Mystring &operator =(Mystring &&x);
+    Mystring &operator =(Mystring &&x) noexcept;
 
     bool operator ==(const Mystring &x) const;
 
     operator const char *() const { return _start; }
 
     const char *get_string() const { return _start; }
+
+    friend std::ofstream &operator <<(std::ofstream &out, const Mystring &x);
+
+    friend std::ifstream &operator >>(std::ifstream &in, Mystring &x);
+
+    std::ofstream &write_b(std::ofstream &out);
+
+    std::ifstream &read_b(std::ifstream &in);
 
     Mystring &set_string(const char *p = nullptr);
 

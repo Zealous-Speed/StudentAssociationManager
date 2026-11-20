@@ -1,38 +1,55 @@
+#include <cstring>
 #include <iostream>
+#include <iomanip>
 #include "StudentList.h"
 #include "Association.h"
 using namespace std;
 
 int main() {
-    Student a(1, "zs", "jsj", 99.1);
-    Student b(2, "hrx", "dsj", 99.2);
-    Student c(3, "jml", "jt", 99.3);
-    Student d(4, "zyc", "rj", 99.4);
-    StudentList s;
-    s.add_student(d);
-    s.add_student(b);
-    s.add_student(c);
-    s.add_student(a);
-    s.show();
+    // 文本文件（.txt）操作
     {
-        Association vol;
-        vol.set_name("zhiyuanzhe");
+        Student s0;
+        StudentList s;
+        ifstream in("data\\text\\input.txt");
+        while (in >> s0)
+            s.add_student(s0);
+        in.close();
+        s.show();
+        s.delete_student(102);
+        ofstream out("data\\text\\output.txt");
+        for (int i = 0; i < s.get_len(); i++)
+            out << s[i]->get_stu();
+        out.close();
+    }
+    // 二进制文件（.dat）操作
+    {
+        Student stu;
+        StudentList sl, sl2;
+        ifstream in("data\\text\\input.txt");
+        while (in >> stu)
+            sl.add_student(stu);
+        in.close();
+        sl.show();
 
-        vol.add_student(s[0]);
-        vol.add_student(s[1]);
-        vol.add_student(s[2]);
-        vol.show();
-        cout << vol[0].get_name() << '\n';
-        cout << vol[1].get_score() << '\n';
+        sl.delete_student(102);
+        ofstream out("data\\binary\\test.dat", ios_base::binary);
+        for (int i = 0; i < sl.get_len(); i++)
+            sl[i]->get_stu().write_b(out);
+        out.close();
 
-        vol.Sort(cmp());
-        vol.show();
+        ifstream in2("data\\binary\\test.dat", ios_base::binary);
+        while (stu.read_b(in2))
+            sl2.add_student(stu);
+        sl2.show();
 
-        auto more = [](const Student &x, const Student &y) {
-            return x.get_score() > y.get_score();
-        };
-        vol.Sort(more);
-        vol.show();
+        in2.clear();
+        in2.seekg(0, ios_base::beg);
+        unsigned char j;
+        while (in2.read((char *)&j, sizeof(j))) {
+            cout << hex << uppercase << setw(2) << setfill('0') << (unsigned int) j << ' ';
+            if (j == '\n')
+                cout << endl;
+        }
     }
     return 0;
 }

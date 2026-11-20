@@ -17,7 +17,7 @@ Mystring::Mystring(const Mystring &s) : _len(s._len) {
     strcpy(_start, s._start);
 }
 
-Mystring::Mystring(Mystring &&s)
+Mystring::Mystring(Mystring &&s) noexcept
     : _len(s._len), _start(s._start) {
     s._len = 0;
     s._start = new char[1]{'\0'};
@@ -34,7 +34,7 @@ Mystring &Mystring::operator =(const Mystring &x) {
     return *this;
 }
 
-Mystring &Mystring::operator =(Mystring &&s) {
+Mystring &Mystring::operator =(Mystring &&s) noexcept {
     if (this != &s) {
         delete[] _start;
         _len = s._len;
@@ -43,6 +43,20 @@ Mystring &Mystring::operator =(Mystring &&s) {
         s._len = 0;
     }
     return *this;
+}
+
+ofstream &Mystring::write_b(ofstream &out) {
+    out.write((char *)&_len, sizeof(_len));
+    out.write(_start, _len + 1);
+    return out;
+}
+
+ifstream &Mystring::read_b(ifstream &in) {
+    delete[] _start;
+    in.read((char *)&_len, sizeof(_len));
+    _start = new char[_len + 1];
+    in.read(_start, _len + 1);
+    return in;
 }
 
 Mystring &Mystring::set_string(const char *p) {

@@ -22,6 +22,29 @@ public:
 
     Student &operator =(Student &&s) noexcept = default;
 
+    friend std::ofstream &operator <<(std::ofstream &out, const Student &x);
+
+    friend std::ifstream &operator >>(std::ifstream &in, Student &x);
+
+    std::ofstream &write_b(std::ofstream &out) {
+        char p = '\n';
+        out.write((char*)&_id, sizeof(_id));
+        _name.write_b(out);
+        _prof.write_b(out);
+        out.write((char*)&_score, sizeof(_score));
+        out.write(&p, 1);
+        return out;
+    }
+
+    std::ifstream &read_b(std::ifstream &in) {
+        in.read((char*)&_id, sizeof(_id));
+        _name.read_b(in);
+        _prof.read_b(in);
+        in.read((char*)&_score, sizeof(_score));
+        in.get();
+        return in;
+    }
+
     int get_id() const { return _id; };
     double get_score() const { return _score; };
     const Mystring &get_name() const { return _name; };

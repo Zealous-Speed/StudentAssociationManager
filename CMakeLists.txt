@@ -7,6 +7,7 @@ add_executable(stulist
         src/Association.cpp
         src/Mystring.cpp
         src/StudentList.cpp
+        src/file_op.cpp
 )
 
 target_include_directories(stulist
