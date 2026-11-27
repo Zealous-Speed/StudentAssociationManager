@@ -18,12 +18,12 @@ const Node *StudentList::operator [](const int i) const {
 
 int StudentList::add_student(Student &s) {
     Node *n = new Node(s);
-    Node *p = _head.get_next();
+    Node *p = const_cast<Node *>(_head.get_next());
     if (p == nullptr)
         _head.set_next(n);
     else {
         while (p->get_next())
-            p = p->get_next();
+            p = const_cast<Node *>(p->get_next());
         p->set_next(n);
     }
     ++_len;
@@ -36,14 +36,14 @@ int StudentList::delete_student(int num) {
         return 0;
     else {
         while (p->get_next() && p->get_next()->get_stu().get_id() != num)
-            p = p->get_next();
+            p = const_cast<Node *>(p->get_next());
         if (p->get_next() == nullptr)
             return -1;
         else if (p->get_next()->get_ref())
             return -2;
         else {
-            q = p->get_next();
-            p->set_next(q->get_next());
+            q = const_cast<Node *>(p->get_next());
+            p->set_next(const_cast<Node *>(q->get_next()));
             delete q;
             _len--;
             return 1;
@@ -58,7 +58,7 @@ Node *StudentList::get_student(int i) {
         if (count == i)
             break;
         else {
-            p = p->get_next();
+            p = const_cast<Node *>(p->get_next());
             count++;
         }
     }
@@ -72,7 +72,7 @@ const Node *StudentList::get_student(int i) const {
         if (count == i)
             break;
         else {
-            p = p->get_next();
+            p = const_cast<Node *>(p->get_next());
             count++;
         }
     }
@@ -89,4 +89,17 @@ void StudentList::show() {
                 << setw(10) << get_student(i)->get_stu().get_prof().get_string()
                 << setw(10) << get_student(i)->get_stu().get_score()
                 << setw(10) << get_student(i)->get_ref() << "\n";
+}
+
+std::ofstream & StudentList::write_b(std::ofstream &out) const {
+    for (int i = 0; i < _len; i++)
+        get_student(i + 1)->get_stu().write_b(out);
+    return out;
+}
+
+std::ifstream & StudentList::read_b(std::ifstream &in) {
+    Student s0;
+    while (s0.read_b(in))
+        add_student(s0);
+    return in;
 }

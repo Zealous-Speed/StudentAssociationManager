@@ -45,15 +45,15 @@ Mystring &Mystring::operator =(Mystring &&s) noexcept {
     return *this;
 }
 
-ofstream &Mystring::write_b(ofstream &out) {
-    out.write((char *)&_len, sizeof(_len));
+ofstream &Mystring::write_b(ofstream &out) const {
+    out.write((char *) &_len, sizeof(_len));
     out.write(_start, _len + 1);
     return out;
 }
 
 ifstream &Mystring::read_b(ifstream &in) {
     delete[] _start;
-    in.read((char *)&_len, sizeof(_len));
+    in.read((char *) &_len, sizeof(_len));
     _start = new char[_len + 1];
     in.read(_start, _len + 1);
     return in;

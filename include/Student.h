@@ -26,21 +26,21 @@ public:
 
     friend std::ifstream &operator >>(std::ifstream &in, Student &x);
 
-    std::ofstream &write_b(std::ofstream &out) {
+    std::ofstream &write_b(std::ofstream &out) const {
         char p = '\n';
-        out.write((char*)&_id, sizeof(_id));
+        out.write((char *) &_id, sizeof(_id));
         _name.write_b(out);
         _prof.write_b(out);
-        out.write((char*)&_score, sizeof(_score));
+        out.write((char *) &_score, sizeof(_score));
         out.write(&p, 1);
         return out;
     }
 
     std::ifstream &read_b(std::ifstream &in) {
-        in.read((char*)&_id, sizeof(_id));
+        in.read((char *) &_id, sizeof(_id));
         _name.read_b(in);
         _prof.read_b(in);
-        in.read((char*)&_score, sizeof(_score));
+        in.read((char *) &_score, sizeof(_score));
         in.get();
         return in;
     }
@@ -87,8 +87,8 @@ public :
     Node &operator =(Node &&) = delete;
 
     int get_ref() const { return _ref; }
-    Student &get_stu() { return _s; }
-    Node *get_next() { return _next; }
+    const Student &get_stu() const { return _s; }
+    const Node *get_next() const { return _next; }
 
     int increase_ref() { return ++_ref; }
     int decrease_ref() { return --_ref; }

@@ -29,7 +29,7 @@ public:
 
     friend std::ifstream &operator >>(std::ifstream &in, Mystring &x);
 
-    std::ofstream &write_b(std::ofstream &out);
+    std::ofstream &write_b(std::ofstream &out) const ;
 
     std::ifstream &read_b(std::ifstream &in);
 

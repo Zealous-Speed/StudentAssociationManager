@@ -6,7 +6,7 @@
 Student &Association::operator [](const int i) {
     if (i < 0 || i >= _len)
         exit(1);
-    return _list[i]->get_stu();
+    return const_cast<Student &>(_list[i]->get_stu());
 }
 
 const Student &Association::operator [](const int i) const {
