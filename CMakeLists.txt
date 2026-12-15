@@ -1,19 +1,18 @@
-cmake_minimum_required(VERSION 3.10.0)
+cmake_minimum_required(VERSION 3.20)
+project("Association" LANGUAGES CXX)
 
-project(stulist)
-
-add_executable(stulist
-        src/main.cpp
-        src/Association.cpp
-        src/Mystring.cpp
-        src/StudentList.cpp
-        src/file_op.cpp
+# Add each new implementation file here.
+add_executable(app
+    src/main.cpp
+    src/Association.cpp
+    src/Mystring.cpp
+    src/StudentList.cpp
+    src/textfile_op.cpp
 )
-
-target_include_directories(stulist
-        PRIVATE include
-)
-
-set_target_properties(stulist
-        PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/bin"
+target_include_directories(app PRIVATE include)
+set_target_properties(app PROPERTIES
+    CXX_STANDARD 20
+    CXX_STANDARD_REQUIRED YES
+    CXX_EXTENSIONS NO
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bin/$<CONFIG>"
 )

@@ -3,16 +3,16 @@
 #include <iomanip>
 #define DELTA 10
 
-Student &Association::operator [](const int i) {
+Node *Association::operator [](int i) {
     if (i < 0 || i >= _len)
         exit(1);
-    return const_cast<Student &>(_list[i]->get_stu());
+    return _list[i];
 }
 
-const Student &Association::operator [](const int i) const {
+const Node *Association::operator [](int i) const {
     if (i < 0 || i >= _len)
         exit(1);
-    return _list[i]->get_stu();
+    return _list[i];
 }
 
 int Association::add_student(Node *s) {
@@ -38,41 +38,24 @@ int Association::add_student(Node *s) {
 int Association::delete_student(int id) {
     if (_len <= 0)
         return -1;
-    else {
-        for (int i = 0; i < _len; i++)
-            if (_list[i]->get_stu().get_id() == id) {
-                _list[i]->decrease_ref();
-                for (int j = i; j < _len - 1; j++)
-                    _list[j] = _list[j + 1];
-                --_len;
-                return i + 1;
-            }
-        return 0;
+    for (int i = 0; i < _len; i++)
+        if (_list[i]->get_stu()->get_id() == id) {
+            _list[i]->decrease_ref();
+            for (int j = i; j < _len - 1; j++)
+                _list[j] = _list[j + 1];
+            --_len;
+            return i + 1;
+        }
+    return 0;
+}
+
+int Association::clear() {
+    for (int i = 0; i < _len; i++) {
+        _list[i]->decrease_ref();
     }
-}
-
-void Association::show() {
-    std::cout << _name.get_string() << "成员\n";
-    std::cout << std::setw(10) << "学号" << std::setw(10) << "姓名"
-            << std::setw(10) << "专业" << std::setw(10) << "分数" << '\n';
-    for (int i = 0; i < _len; i++)
-        std::cout << std::setw(10) << _list[i]->get_stu().get_id()
-                << std::setw(10) << _list[i]->get_stu().get_name().get_string()
-                << std::setw(10) << _list[i]->get_stu().get_prof().get_string()
-                << std::setw(10) << _list[i]->get_stu().get_score()
-                << std::setw(10) << _list[i]->get_ref() << "\n";
-}
-
-void Association::Sort(const cmp &c) {
-    for (int i = 0; i < _len; i++)
-        for (int j = i + 1; j < _len; j++)
-            if (c((*this)[j], (*this)[i]))
-                std::swap(_list[i], _list[j]);
-}
-
-void Association::Sort(CMP c) {
-    for (int i = 0; i < _len; i++)
-        for (int j = i + 1; j < _len; j++)
-            if (c((*this)[j], (*this)[i]))
-                std::swap(_list[i], _list[j]);
+    delete[] _list;
+    _list = nullptr;
+    _len = 0;
+    _size = 0;
+    return 1;
 }
