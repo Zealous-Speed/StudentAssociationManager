@@ -97,15 +97,13 @@ Node *StudentList::get_student(int i) {
 }
 
 const Node *StudentList::get_student(int i) const {
-    Node *p = const_cast<Node *>(&_head);
+    const Node *p = &_head;
     int count = 0;
     while (p) {
         if (count == i)
             break;
-        else {
-            p = p->get_next();
-            count++;
-        }
+        p = p->get_next();
+        count++;
     }
     return p;
 }
@@ -122,7 +120,7 @@ Node *StudentList::locate_student(int id) {
 }
 
 const Node *StudentList::locate_student(int id) const {
-    Node *p = const_cast<Node *>(_head.get_next());
+    const Node *p = _head.get_next();
     while (p) {
         if (p->get_stu()->get_id() == id)
             break;

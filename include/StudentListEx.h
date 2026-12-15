@@ -19,7 +19,7 @@ public:
     std::ofstream &write(std::ofstream &out) const override;
     std::ifstream &read(std::ifstream &in) override;
     std::ofstream &write_b(std::ofstream &out) const override {
-        Node *p = const_cast<Node *>(_head.get_next());
+        const Node *p = _head.get_next();
         int flag;
         while (p) {
             if (dynamic_cast<Graduate *>(const_cast<Student *>(p->get_stu())))
@@ -36,13 +36,11 @@ public:
     std::ifstream &read_b(std::ifstream &in) override {
         Student *p = nullptr;
         int flag;
-        in.read((char *)&flag, sizeof(int));
-        while (flag != -1) {
+        while (in.read((char *)&flag, sizeof(int)) && flag != -1) {
             if (flag == 1) p = new Student;
             else p = new Graduate;
             p->read_b(in);
             add_student(p);
-            in.read((char *)&flag, sizeof(int));
         }
         return in;
     }
@@ -51,7 +49,7 @@ public:
         Node *p = _head.get_next();
         while (p) {
             p->get_stu()->show(std::cout);
-            if (dynamic_cast<Graduate *>(const_cast<Student *>(p->get_stu())) == nullptr)
+            if (dynamic_cast<const Graduate *>(p->get_stu()) == nullptr)
                 std::cout << '\t' << '\t'<< '\t' << '\t';
             std::cout << '\t' << '\t' << p->get_ref() << '\n';
             p = p->get_next();

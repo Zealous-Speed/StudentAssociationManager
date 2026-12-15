@@ -63,7 +63,7 @@ ifstream &Graduate::read(ifstream &in) {
 // StudentList
 ofstream &StudentListEx::write(ofstream &out) const {
     int flag;
-    Node *p = const_cast<Node *>(_head.get_next());
+    const Node *p = _head.get_next();
     while (p) {
         if (dynamic_cast<Graduate *>(const_cast<Student *>(p->get_stu())) == nullptr)
             flag = 1;
@@ -80,13 +80,11 @@ ofstream &StudentListEx::write(ofstream &out) const {
 ifstream &StudentListEx::read(ifstream &in) {
     Student *s0;
     int flag;
-    in >> flag;
-    while (flag != -1) {
+    while (in >> flag && flag != -1) {
         if (flag == 1) s0 = new Student;
         else s0 = new Graduate;
         s0->read(in);
         add_student(s0);
-        in >> flag;
     }
     return in;
 }

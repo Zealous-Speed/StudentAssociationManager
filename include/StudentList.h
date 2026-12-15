@@ -6,7 +6,7 @@ class StudentList {
 public :
     StudentList() : _head(), _len(0) {}
     StudentList(const StudentList &s) = delete;
-    StudentList(StudentList &&s) noexcept: _head(std::move(s._head)), _len(s._len) {}
+    StudentList(StudentList &&s) noexcept: _head(std::move(s._head)), _len(s._len) { s._len = 0; }
     virtual ~StudentList();
     StudentList &operator =(const StudentList &s) = delete;
     StudentList &operator =(StudentList &&s) noexcept;

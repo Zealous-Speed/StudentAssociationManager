@@ -27,7 +27,7 @@ public:
         int id;
         while (in >> id) {
             Node *p = const_cast<Node *>(stu.locate_student(id));
-            add_student(p);
+            if (p) add_student(p);
         }
         return in;
     }
@@ -44,7 +44,7 @@ public:
         int id;
         while (in.read((char *)&id, sizeof(int))) {
             Node *p = const_cast<Node *>(stu.locate_student(id));
-            add_student(p);
+            if (p) add_student(p);
         }
         return in;
     }
