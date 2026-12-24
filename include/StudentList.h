@@ -1,17 +1,20 @@
 #ifndef _STUDENTLIST
 #define _STUDENTLIST
-#include "Node.h"
+#include <vector>
+
+#include "Student.h"
+#include "Graduate.h"
 
 class StudentList {
 public :
-    StudentList() : _head(), _len(0) {}
+    StudentList() : _list() {}
     StudentList(const StudentList &s) = delete;
-    StudentList(StudentList &&s) noexcept: _head(std::move(s._head)), _len(s._len) { s._len = 0; }
-    virtual ~StudentList();
+    StudentList(StudentList &&s) noexcept = default;
+    virtual ~StudentList() { for (auto &x:_list) delete x; }
     StudentList &operator =(const StudentList &s) = delete;
-    StudentList &operator =(StudentList &&s) noexcept;
-    Node *operator [](int i);
-    const Node *operator [](int i) const;
+    StudentList &operator =(StudentList &&s) noexcept = default;
+    Student *operator [](int i) { return _list[i]; }
+    const Student *operator [](int i) const { return _list[i]; }
 
     virtual std::ofstream &write(std::ofstream &out) const = 0;
     virtual std::ifstream &read(std::ifstream &in) = 0;
@@ -23,15 +26,14 @@ public :
     int delete_student(int num);
     int clear();
 
-    Node *get_student(int i);
-    const Node *get_student(int i) const;
-    Node *locate_student(int id);
-    const Node *locate_student(int id) const;
-    int get_len() const { return _len; }
+    Student *get_student(int i) { return _list[i+1]; }
+    const Student *get_student(int i) const { return _list[i+1]; }
+    Student *locate_student(int id);
+    const Student *locate_student(int id) const;
+    int get_len() const { return _list.size(); }
 
 protected:
-    Node _head;
-    int _len;
+    std::vector<Student *> _list;
 };
 
 #endif

@@ -1,7 +1,6 @@
 #ifndef _ASSOCIATION
 #define _ASSOCIATION
 #include "StudentListEx.h"
-#include "Node.h"
 
 class Association {
 public :
@@ -17,8 +16,8 @@ public :
 
     Association &operator =(const Association &) = delete;
     Association &operator =(Association &&) = delete;
-    Node *operator [](int i);
-    const Node *operator [](int i) const;
+    Student *operator [](int i);
+    const Student *operator [](int i) const;
 
     virtual std::ofstream &write(std::ofstream &out) const = 0;
     virtual std::ifstream &read(std::ifstream &in, const StudentListEx &stu) = 0;
@@ -27,7 +26,7 @@ public :
     virtual void show() = 0;
 
     void set_name(const char *s) { _name.set_string(s); }
-    int add_student(Node *p);
+    int add_student(Student *p);
     int delete_student(int id);
     int clear();
 
@@ -38,7 +37,7 @@ public :
 protected :
     int _len, _size;
     Mystring _name;
-    Node **_list;
+    Student **_list;
 };
 
 #endif

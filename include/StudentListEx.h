@@ -5,9 +5,6 @@
 #include "StudentList.h"
 
 class StudentListEx: public StudentList {
-    friend std::ofstream &operator <<(std::ofstream &out, const StudentListEx &x);
-    friend std::ifstream &operator >>(std::ifstream &in, StudentListEx &x);
-
 public:
     StudentListEx() = default;
     StudentListEx(const StudentListEx &) = delete;
@@ -19,15 +16,13 @@ public:
     std::ofstream &write(std::ofstream &out) const override;
     std::ifstream &read(std::ifstream &in) override;
     std::ofstream &write_b(std::ofstream &out) const override {
-        const Node *p = _head.get_next();
         int flag;
-        while (p) {
-            if (dynamic_cast<Graduate *>(const_cast<Student *>(p->get_stu())))
+        for (auto p = _list.begin(); p < _list.end(); ++p) {
+            if (dynamic_cast<Graduate *>(const_cast<Student *>(*p)))
                 flag = 2;
             else flag = 1;
             out.write((char *)&flag, sizeof(int));
-            p->get_stu()->write_b(out);
-            p = p->get_next();
+            (*p)->write_b(out);
         }
         flag = -1;
         out.write((char *)&flag, sizeof(int));
@@ -46,13 +41,11 @@ public:
     }
     void show() override {
         std::cout << "学号\t\t姓名\t\t专业\t\t成绩\t\t导师\t\t研究方向\t\t引用计数\n";
-        Node *p = _head.get_next();
-        while (p) {
-            p->get_stu()->show(std::cout);
-            if (dynamic_cast<const Graduate *>(p->get_stu()) == nullptr)
+        for (auto p = _list.begin(); p < _list.end(); ++p) {
+            (*p)->show(std::cout);
+            if (dynamic_cast<const Graduate *>(*p) == nullptr)
                 std::cout << '\t' << '\t'<< '\t' << '\t';
-            std::cout << '\t' << '\t' << p->get_ref() << '\n';
-            p = p->get_next();
+            std::cout << '\t' << '\t' << (*p)->get_ref() << '\n';
         }
     }
 };

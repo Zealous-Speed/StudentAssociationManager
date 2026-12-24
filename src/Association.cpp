@@ -3,24 +3,24 @@
 #include <iomanip>
 #define DELTA 10
 
-Node *Association::operator [](int i) {
+Student *Association::operator [](int i) {
     if (i < 0 || i >= _len)
         exit(1);
     return _list[i];
 }
 
-const Node *Association::operator [](int i) const {
+const Student *Association::operator [](int i) const {
     if (i < 0 || i >= _len)
         exit(1);
     return _list[i];
 }
 
-int Association::add_student(Node *s) {
+int Association::add_student(Student *s) {
     for (int i = 0; i < _len; i++)
         if (_list[i] == s)
             return 0;
     if (_len >= _size) {
-        Node **p = new Node *[_size + DELTA];
+        Student **p = new Student *[_size + DELTA];
         if (p == nullptr)
             return 0;
         for (int i = 0; i < _len; i++)
@@ -39,7 +39,7 @@ int Association::delete_student(int id) {
     if (_len <= 0)
         return -1;
     for (int i = 0; i < _len; i++)
-        if (_list[i]->get_stu()->get_id() == id) {
+        if (_list[i]->get_id() == id) {
             _list[i]->decrease_ref();
             for (int j = i; j < _len - 1; j++)
                 _list[j] = _list[j + 1];

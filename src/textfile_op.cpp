@@ -63,15 +63,13 @@ ifstream &Graduate::read(ifstream &in) {
 // StudentList
 ofstream &StudentListEx::write(ofstream &out) const {
     int flag;
-    const Node *p = _head.get_next();
-    while (p) {
-        if (dynamic_cast<Graduate *>(const_cast<Student *>(p->get_stu())) == nullptr)
+    for (auto p = _list.begin(); p < _list.end(); ++p) {
+        if (dynamic_cast<Graduate *>(const_cast<Student *>(*p)) == nullptr)
             flag = 1;
         else flag = 2;
         out << flag << ' ';
-        p->get_stu()->write(out);
+        (*p)->write(out);
         out << '\n';
-        p = p->get_next();
     }
     out << -1;
     return out;

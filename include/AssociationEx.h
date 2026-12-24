@@ -17,7 +17,7 @@ public:
     std::ofstream &write(std::ofstream &out) const override {
         out << _name << ' ';
         for (int i = 0; i < _len; i ++) {
-            out << _list[i]->get_stu()->get_id();
+            out << _list[i]->get_id();
             out << ' ';
         }
         return out;
@@ -26,7 +26,7 @@ public:
         in >> _name;
         int id;
         while (in >> id) {
-            Node *p = const_cast<Node *>(stu.locate_student(id));
+            Student *p = const_cast<Student *>(stu.locate_student(id));
             if (p) add_student(p);
         }
         return in;
@@ -34,7 +34,7 @@ public:
     std::ofstream &write_b(std::ofstream &out) const override {
         _name.write_b(out);
         for (int i = 0; i < _len; i ++) {
-            int id = _list[i]->get_stu()->get_id();
+            int id = _list[i]->get_id();
             out.write((char *)&id, sizeof(int));
         }
         return out;
@@ -43,7 +43,7 @@ public:
         _name.read_b(in);
         int id;
         while (in.read((char *)&id, sizeof(int))) {
-            Node *p = const_cast<Node *>(stu.locate_student(id));
+            Student *p = const_cast<Student *>(stu.locate_student(id));
             if (p) add_student(p);
         }
         return in;
@@ -52,7 +52,7 @@ public:
         std::cout << "社团名称：" << _name << "，人数："<< _len << '\n';
         std::cout << "学号\t\t姓名\t\t专业\t\t成绩\t\t导师\t\t研究方向\n";
         for (int i = 0; i < _len; i ++) {
-            _list[i]->get_stu()->show(std::cout);
+            _list[i]->show(std::cout);
             std::cout << '\n';
         }
     }
