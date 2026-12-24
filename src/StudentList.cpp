@@ -6,6 +6,12 @@
 #define DELTA 10
 using namespace std;
 
+StudentList &StudentList::operator=(StudentList &&s) noexcept {
+    if (&s != this)
+        swap(_list, s._list);
+    return *this;
+}
+
 int StudentList::add_student(Student *s) {
     _list.push_back(s);
     return 1;
@@ -26,6 +32,7 @@ int StudentList::delete_student(int num) {
     else if ((*i)->get_ref())
         return -2;
     else {
+        delete *i;
         _list.erase(i);
         return 1;
     }
@@ -35,6 +42,8 @@ int StudentList::clear() {
     for (const auto &x:_list)
         if (x->get_ref())
             return 0;
+    for (auto &x:_list)
+        delete x;
     _list.clear();
     return 1;
 }

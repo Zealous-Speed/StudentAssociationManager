@@ -20,9 +20,9 @@ public :
     const Student *operator [](int i) const;
 
     virtual std::ofstream &write(std::ofstream &out) const = 0;
-    virtual std::ifstream &read(std::ifstream &in, const StudentListEx &stu) = 0;
+    virtual std::ifstream &read(std::ifstream &in, StudentListEx &stu) = 0;
     virtual std::ofstream &write_b(std::ofstream &out) const = 0;
-    virtual std::ifstream &read_b(std::ifstream &in, const StudentListEx &stu) = 0;
+    virtual std::ifstream &read_b(std::ifstream &in, StudentListEx &stu) = 0;
     virtual void show() = 0;
 
     void set_name(const char *s) { _name.set_string(s); }

@@ -12,34 +12,36 @@ ostream &operator <<(ostream &out, const Mystring &x) {
     return out;
 }
 
-ofstream &operator <<(ofstream &out, const Mystring &x) {
-    out << x._len << ' ' << x._start;
+ofstream &Mystring::write(ofstream &out) const {
+    out << _len << ' ' << _start;
     return out;
 }
 
-ifstream &operator >>(ifstream &in, Mystring &x) {
-    in >> x._len;
-    delete[] x._start;
-    x._start = new char[x._len + 1];
+ifstream &Mystring::read(ifstream &in) {
+    in >> _len;
+    delete[] _start;
+    _start = new char[_len + 1];
     in.get();
-    in.read(x._start, x._len);
-    x._start[x._len] = '\0';
+    in.read(_start, _len);
+    _start[_len] = '\0';
     return in;
 }
 
 // Student
 ofstream &Student::write(ofstream &out) const {
     out << _id << ' ';
-    out << _name << ' ';
-    out << _prof << ' ';
+    _name.write(out);
+    out << ' ';
+    _prof.write(out);
+    out << ' ';
     out << _score;
     return out;
 }
 
 ifstream &Student::read(ifstream &in) {
     in >> _id;
-    in >> _name;
-    in >> _prof;
+    _name.read(in);
+    _prof.read(in);
     in >> _score;
     return in;
 }
@@ -48,15 +50,16 @@ ifstream &Student::read(ifstream &in) {
 ofstream &Graduate::write(ofstream &out) const {
     Student::write(out);
     out << ' ';
-    out << _supervisor << ' ';
-    out << _focus;
+    _supervisor.write(out);
+    out << ' ';
+    _focus.write(out);
     return out;
 }
 
 ifstream &Graduate::read(ifstream &in) {
     Student::read(in);
-    in >> _supervisor;
-    in >> _focus;
+    _supervisor.read(in);
+    _focus.read(in);
     return in;
 }
 
@@ -64,7 +67,7 @@ ifstream &Graduate::read(ifstream &in) {
 ofstream &StudentListEx::write(ofstream &out) const {
     int flag;
     for (auto p = _list.begin(); p < _list.end(); ++p) {
-        if (dynamic_cast<Graduate *>(const_cast<Student *>(*p)) == nullptr)
+        if (dynamic_cast<Graduate *>(*p) == nullptr)
             flag = 1;
         else flag = 2;
         out << flag << ' ';

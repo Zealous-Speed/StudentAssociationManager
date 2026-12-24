@@ -7,10 +7,11 @@ public:
     Student() : _id(0), _score(0), _name(nullptr), _prof(nullptr), _ref(0) {}
     Student(int id, const Mystring &name, const Mystring &prof, double score)
         : _id(id), _name(name), _prof(prof), _score(score), _ref(0) {}
-    Student(const Student &s) = default;
+    Student(const Student &s) = delete;
     Student(Student &&s) noexcept = default;
     virtual ~Student() = default;
-    Student &operator =(const Student &s) = default;
+
+    Student &operator =(const Student &s) = delete;
     Student &operator =(Student &&s) noexcept = default;
 
     virtual std::ofstream &write(std::ofstream &out) const;

@@ -4,6 +4,10 @@
 #include "StudentListEx.h"
 using namespace std;
 
+bool cmp::operator ()(const Student *a, const Student *b) const {
+    return a->get_id() < b->get_id();
+}
+
 int main() {
     // 文本文件操作
     {
@@ -14,9 +18,15 @@ int main() {
         s.show();
         s.delete_student(104);
         s.show();
+        s.sort(cmp());
+        cout << "排序后：\n";
+        s.show();
         ofstream out_s("data/studentlist/test.txt");
         s.write(out_s);
         out_s.close();
+        ofstream out_sb("data/studentlist/test.dat", ios::binary);
+        s.write_b(out_sb);
+        out_sb.close();
 
         AssociationEx v;
         v.set_name("volunteers");
@@ -27,6 +37,9 @@ int main() {
         ofstream out_a("data/association/test.txt");
         v.write(out_a);
         out_a.close();
+        ofstream out_b("data/association/test.dat", ios::binary);
+        v.write_b(out_b);
+        out_b.close();
 
         int i = s.clear();
         if (i == 0)

@@ -18,7 +18,7 @@ public:
     std::ofstream &write_b(std::ofstream &out) const override {
         int flag;
         for (auto p = _list.begin(); p < _list.end(); ++p) {
-            if (dynamic_cast<Graduate *>(const_cast<Student *>(*p)))
+            if (dynamic_cast<Graduate *>(*p))
                 flag = 2;
             else flag = 1;
             out.write((char *)&flag, sizeof(int));

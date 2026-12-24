@@ -16,8 +16,8 @@ public:
     explicit operator const char *() const { return _start; }
 
     friend std::ostream &operator <<(std::ostream &out, const Mystring &x);
-    friend std::ofstream &operator <<(std::ofstream &out, const Mystring &x);
-    friend std::ifstream &operator >>(std::ifstream &in, Mystring &x);
+    std::ofstream &write(std::ofstream &out) const;
+    std::ifstream &read(std::ifstream &in);
     std::ofstream &write_b(std::ofstream &out) const ;
     std::ifstream &read_b(std::ifstream &in);
 

@@ -9,9 +9,9 @@ public:
         const Mystring &prof, double score,
         const Mystring &supervisor, const Mystring &focus)
     : Student(id, name, prof, score), _supervisor(supervisor), _focus(focus) {}
-    Graduate(const Graduate &) = default;
+    Graduate(const Graduate &) = delete;
     Graduate(Graduate &&) = default;
-    Graduate & operator = (const Graduate &) = default;
+    Graduate & operator = (const Graduate &) = delete;
     Graduate & operator = (Graduate &&) = default;
     virtual ~Graduate() = default;
 

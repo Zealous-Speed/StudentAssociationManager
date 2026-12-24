@@ -15,18 +15,19 @@ public:
     ~AssociationEx() = default;
 
     std::ofstream &write(std::ofstream &out) const override {
-        out << _name << ' ';
+        _name.write(out);
+        out << ' ';
         for (int i = 0; i < _len; i ++) {
             out << _list[i]->get_id();
             out << ' ';
         }
         return out;
     }
-    std::ifstream &read(std::ifstream &in, const StudentListEx &stu) override {
-        in >> _name;
+    std::ifstream &read(std::ifstream &in, StudentListEx &stu) override {
+        _name.read(in);
         int id;
         while (in >> id) {
-            Student *p = const_cast<Student *>(stu.locate_student(id));
+            Student *p = stu.locate_student(id);
             if (p) add_student(p);
         }
         return in;
@@ -39,11 +40,11 @@ public:
         }
         return out;
     }
-    std::ifstream &read_b(std::ifstream &in, const StudentListEx &stu) override {
+    std::ifstream &read_b(std::ifstream &in, StudentListEx &stu) override {
         _name.read_b(in);
         int id;
         while (in.read((char *)&id, sizeof(int))) {
-            Student *p = const_cast<Student *>(stu.locate_student(id));
+            Student *p = stu.locate_student(id);
             if (p) add_student(p);
         }
         return in;
